@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مدينة روح الروح — تطبيق تعريفي</title>
+  <style>
+    :root{
+      --bg:#f7fbff; --card:#ffffff; --accent:#5b8def; --muted:#6b7280; --danger:#ef4444;
+    }
+    *{box-sizing:border-box}
+    body{font-family:system-ui, Tahoma, "Segoe UI", Roboto, Arial; background:var(--bg); margin:0; color:#111}
+    header{background:linear-gradient(90deg,#ffffffcc, #eef6ff); padding:18px 22px; display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid #e6eefb}
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{width:52px; height:52px; border-radius:10px; background:linear-gradient(135deg,var(--accent), #7fb0ff); display:flex; align-items:center; justify-content:center; color:white; font-weight:700}
+    nav a{margin-inline:8px; text-decoration:none; color:var(--muted); font-weight:600}
+    nav a.active{color:var(--accent)}
+    main{padding:20px; max-width:1100px; margin:20px auto}
+    .grid{display:grid; gap:16px}
+    .two{grid-template-columns:1fr 360px}
+    .card{background:var(--card); padding:16px; border-radius:12px; box-shadow:0 6px 18px rgba(11,35,80,0.06)}
+    h1,h2{margin:0 0 10px 0}
+    .muted{color:var(--muted); font-size:14px}
+    .cta{background:var(--accent); color:white; padding:10px 14px; border-radius:10px; border:none; cursor:pointer}
+    .small{font-size:13px; padding:8px 10px}
+    form input, form select, form textarea{width:100%; padding:8px 10px; margin:8px 0 12px 0; border-radius:8px; border:1px solid #e6edf9}
+    .list{display:flex; flex-direction:column; gap:8px}
+    footer{max-width:1100px;margin:12px auto;color:var(--muted); font-size:13px}
+    /* Floating SOS */
+    .sos{position:fixed; left:20px; bottom:20px; z-index:999}
+    .sos button{background:var(--danger); color:white; border:none; padding:14px 16px; border-radius:999px; box-shadow:0 8px 20px rgba(239,68,68,0.28); cursor:pointer; font-weight:700}
+    /* Simple map */
+    .map{height:320px; border-radius:10px; overflow:hidden; background:linear-gradient(180deg,#e9f2ff,#ffffff); display:flex; align-items:center; justify-content:center}
+    .spot{background:white; padding:10px; border-radius:8px; box-shadow:0 8px 20px rgba(0,0,0,0.06); cursor:pointer}
+    /* responsive */
+    @media (max-width:900px){.two{grid-template-columns:1fr} nav a{display:none} header{flex-wrap:wrap} .logo{width:44px;height:44px}}
+    
+    /* زر القائمة */
+    .menu-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      font-size: 18px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    /* القائمة الجانبية */
+    .side-menu {
+      position: fixed;
+      top: 0;
+      right: -250px;
+      width: 250px;
+      height: 100%;
+      background: var(--card);
+      box-shadow: -4px 0 12px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 12px;
+      transition: right 0.3s ease;
+      z-index: 1000;
+    }
+    .side-menu a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 8px;
+      border-radius: 6px;
+    }
+    .side-menu a:hover {
+      background: var(--accent);
+      color: white;
+    }
+    .side-menu.open {
+      right: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">روح</div>
+      <div>
+        <div style="font-weight:800">مدينة روح الروح</div>
+        <div class="muted">منصة متكاملة لإعادة التأهيل النفسي والجسدي</div>
+      </div>
+    </div>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <!-- القائمة الجانبية -->
+  <div id="sideMenu" class="side-menu">
+    <a href="#home" data-link>الرئيسية</a>
+    <a href="#auth" data-link>دخول / تسجيل</a>
+    <a href="#plan" data-link>الخطة العلاجية</a>
+    <a href="#booking" data-link>حجز الجلسات</a>
+    <a href="#daily" data-link>المتابعة اليومية</a>
+    <a href="#workshops" data-link>الورش والأنشطة</a>
+    <a href="#map" data-link>خريطة المدينة</a>
+    <a href="#profile" data-link>الملف الشخصي</a>
+  </div>
+
+  <main>
+    <!-- باقي الصفحات كما هي من الكود الأصلي -->
+    <!-- ... (هنا تضع نفس محتوى الأقسام الموجودة في كودك الحالي بدون تغيير) ... -->
+  </main>
+
+  <div class="sos">
+    <button onclick="openSOS()">SOS</button>
+  </div>
+
+  <footer>
+    © مدينة روح الروح — نموذج تعريفي. يمكنك طلب تحويله إلى تطبيق حقيقي مع Backend وتوثيق أكثر.
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      document.getElementById('sideMenu').classList.toggle('open');
+    }
+    // باقي السكربت كما هو من كودك الحالي (navigate, render, login, signup, الخ...)
+  </script>
+</body>
+</html>
+  </header>
+
+  <main>
+    <!-- Home -->
+    <section id="home" class="page card">
+      <h1>مرحبًا بك في مدينة روح الروح</h1>
+      <p class="muted">تطبيق يساعد المستخدمين داخل المدينة على الوصول للخدمات الطبية والنفسية بسهولة، متابعة الخطة العلاجية، وحجز الجلسات وورش العمل — كل ذلك بتجربة آمنة ومساندة.</p>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+        <button class="cta" onclick="navigate('auth')">ابدأ الآن (دخول / تسجيل)</button>
+        <button class="small" onclick="navigate('map')">عرض الخريطة</button>
+        <button class="small" onclick="navigate('booking')">حجز جلسة</button>
+      </div>
+
+      <div class="grid two" style="margin-top:18px">
+        <div>
+          <div class="card" style="margin-bottom:12px">
+            <h2>لماذا المدينة؟</h2>
+            <p class="muted">مدعومة بفِرق متعددة التخصصات، بيئة آمنة، وخطة علاجية شخصية لكل مريض. التطبيق يربط بين المريض والمعالج والمرافقين لضمان رحلة تعافي متكاملة.</p>
+          </div>
+
+          <div class="card">
+            <h2>نظرة سريعة على الوظائف</h2>
+            <ul class="muted">
+              <li>حجز ومتابعة الجلسات</li>
+              <li>خطة علاجية مكونة من مراحل وأنشطة</li>
+              <li>تسجيل المزاج اليومي والمتابعة</li>
+              <li>الخريطة التفاعلية للمدينة</li>
+              <li>زر طوارئ SOS لإرسال موقعك للمشرفين</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h2>نموذج مستخدم جاهز</h2>
+            <p class="muted">جرب الدخول كمستخدم تجريبي: <strong>مريض</strong> — اضغط لتسجيل الدخول التجريبي.</p>
+            <div style="display:flex; gap:8px; margin-top:10px">
+              <button class="small" onclick="demoLogin('patient')">تسجيل كمريض</button>
+              <button class="small" onclick="demoLogin('therapist')">تسجيل كمعالج</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h2>آخر الورش</h2>
+            <div class="list muted">
+              <div>ورشة التعبير عن المشاعر — 20 اغسطس</div>
+              <div>جلسة يوغا وتأمل — 22 اغسطس</div>
+              <div>ورشة فنون إبداعية — 25 اغسطس</div>
+            </div>
+            <div style="margin-top:10px"><button class="small" onclick="navigate('workshops')">عرض التقويم</button></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Auth -->
+    <section id="auth" class="page" style="display:none">
+      <div class="card">
+        <h2>دخول / إنشاء حساب</h2>
+        <p class="muted">اختر نوع الحساب ثم سجل الدخول أو أنشئ حسابًا جديدًا.</p>
+        <div style="display:flex; gap:12px; margin-bottom:10px">
+          <select id="roleSelect">
+            <option value="patient">مريض</option>
+            <option value="therapist">معالج</option>
+            <option value="companion">مرافق</option>
+            <option value="visitor">زائر</option>
+          </select>
+          <button class="small" onclick="toggleAuth('login')">نموذج الدخول</button>
+          <button class="small" onclick="toggleAuth('signup')">نموذج التسجيل</button>
+        </div>
+
+        <div id="authForms">
+          <form id="loginForm">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="loginEmail" required />
+            <label>كلمة المرور</label>
+            <input type="password" id="loginPass" required />
+            <button class="cta" type="button" onclick="login()">دخول</button>
+          </form>
+
+          <form id="signupForm" style="display:none">
+            <label>الاسم الكامل</label>
+            <input id="signupName" />
+            <label>البريد الإلكتروني</label>
+            <input id="signupEmail" type="email" />
+            <label>كلمة المرور</label>
+            <input id="signupPass" type="password" />
+            <label>نوع المستخدم</label>
+            <select id="signupRole">
+              <option value="patient">مريض</option>
+              <option value="therapist">معالج</option>
+              <option value="companion">مرافق</option>
+              <option value="visitor">زائر</option>
+            </select>
+            <button class="cta" type="button" onclick="signup()">إنشاء حساب</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Treatment Plan -->
+    <section id="plan" class="page" style="display:none">
+      <div class="card">
+        <h2>الخطة العلاجية</h2>
+        <p class="muted">تابع مرحلتك الحالية والمهام المطلوبة لإكمال المرحلة.</p>
+        <div id="planContent"></div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="booking" class="page" style="display:none">
+      <div class="card">
+        <h2>حجز الجلسات</h2>
+        <p class="muted">اختر المعالج والموعد المتاح.</p>
+        <div id="therapistList" class="list"></div>
+      </div>
+    </section>
+
+    <!-- Daily -->
+    <section id="daily" class="page" style="display:none">
+      <div class="card">
+        <h2>المتابعة اليومية</h2>
+        <p class="muted">سجل حالتك النفسية والجسدية، وملاحظاتك اليومية.</p>
+        <form onsubmit="event.preventDefault(); saveDaily()">
+          <label>تاريخ</label>
+          <input type="date" id="dailyDate" />
+          <label>المزاج العام (1-5)</label>
+          <select id="mood">
+            <option value="5">5 — ممتاز</option>
+            <option value="4">4 — جيد</option>
+            <option value="3">3 — متوسط</option>
+            <option value="2">2 — ضعيف</option>
+            <option value="1">1 — بحاجة لمساعدة</option>
+          </select>
+          <label>ملاحظات / شيء ممتن له</label>
+          <textarea id="dailyNotes" rows="4"></textarea>
+          <button class="cta" type="submit">حفظ اليوم</button>
+        </form>
+        <div style="margin-top:12px" id="dailyList"></div>
+      </div>
+    </section>
+
+    <!-- Workshops -->
+    <section id="workshops" class="page" style="display:none">
+      <div class="card">
+        <h2>الورش والأنشطة</h2>
+        <p class="muted">تقويم الورش وحجز مقعد.</p>
+        <div id="workshopCalendar"></div>
+      </div>
+    </section>
+
+    <!-- Map -->
+    <section id="map" class="page" style="display:none">
+      <div class="card">
+        <h2>خريطة المدينة</h2>
+        <p class="muted">اضغط على أي مكان لعرض المعلومات أو حجزه.</p>
+        <div class="map" id="miniMap">
+          <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center">
+            <div class="spot" onclick="showPlace('قاعة الجلسات','قاعة الجلسات تقع في المبنى أ — تحوي 6 غرف علاج')">قاعة الجلسات</div>
+            <div class="spot" onclick="showPlace('الورشة','قاعة الفنون والورش — الطابق الأرضي')">الورشة</div>
+            <div class="spot" onclick="showPlace('الساحة المفتوحة','مكان للاسترخاء وتمارين التأمل')">الساحة</div>
+          </div>
+        </div>
+        <div id="placeInfo" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- SOS -->
+    <section id="sosPage" class="page" style="display:none">
+      <div class="card">
+        <h2>زر الطوارئ (SOS)</h2>
+        <p class="muted">عند الضغط على SOS يتم إرسال إشعار للمشرفين مع موقعك (تجريبي).</p>
+        <button class="cta" onclick="sendSOS()">إرسال طلب مساعدة الآن</button>
+        <div id="sosResult" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- Profile -->
+    <section id="profile" class="page" style="display:none">
+      <div class="card">
+        <h2>الملف الشخصي</h2>
+        <div id="profileContent"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="sos">
+    <button onclick="openSOS()">SOS</button>
+  </div>
+
+  <footer>
+    © مدينة روح الروح — نموذج تعريفي. يمكنك طلب تحويله إلى تطبيق حقيقي مع Backend وتوثيق أكثر.
+  </footer>
+
+  <script>
+    // --- Navigation / routing ---
+    const links = document.querySelectorAll('[data-link]');
+    function navigate(id){
+      history.replaceState(null,'', '#'+id);
+      render();
+    }
+    function render(){
+      const hash = location.hash.replace('#','') || 'home';
+      document.querySelectorAll('.page').forEach(p=> p.style.display='none');
+      const el = document.getElementById(hash);
+      if(el) el.style.display='block';
+      links.forEach(a=> a.classList.toggle('active', a.getAttribute('href') === '#'+hash));
+      // page-specific setup
+      if(hash==='plan') loadPlan();
+      if(hash==='booking') loadTherapists();
+      if(hash==='daily') loadDailyList();
+      if(hash==='workshops') loadWorkshops();
+      if(hash==='profile') loadProfile();
+    }
+    window.addEventListener('hashchange', render);
+    render();
+
+    // --- Simple auth (localStorage) ---
+    function toggleAuth(mode){
+      document.getElementById('loginForm').style.display = mode==='login' ? 'block' : 'none';
+      document.getElementById('signupForm').style.display = mode==='signup' ? 'block' : 'none';
+    }
+    function signup(){
+      const name = document.getElementById('signupName').value || 'مستخدم';
+      const email = document.getElementById('signupEmail').value || 'user@example.com';
+      const pass = document.getElementById('signupPass').value || '1234';
+      const role = document.getElementById('signupRole').value;
+      const user = {name,email,role};
+      localStorage.setItem('ruuh_user', JSON.stringify(user));
+      alert('تم إنشاء الحساب كم: '+role);
+      navigate('profile');
+    }
+    function login(){
+      const email = document.getElementById('loginEmail').value || 'demo@ruuh';
+      const role = document.getElementById('roleSelect').value;
+      const user = {name:'مستخدم تجريبي', email, role};
+      localStorage.setItem('ruuh_user', JSON.stringify(user));
+      alert('تم تسجيل الدخول كم: '+role);
+      navigate('profile');
+    }
+    function demoLogin(role){
+      const demo = {name: role==='patient' ? 'مريض تجريبي' : 'معالج تجريبي', email:role+'@demo', role};
+      localStorage.setItem('ruuh_user', JSON.stringify(demo));
+      navigate('profile');
+    }
+
+    // --- Profile ---
+    function loadProfile(){
+      const u = JSON.parse(localStorage.getItem('ruuh_user')||'null');
+      const el = document.getElementById('profileContent');
+      if(!u) return el.innerHTML = '<p class="muted">لم يتم تسجيل الدخول. <button class="small" onclick="navigate(\'auth\')">تسجيل / دخول</button></p>';
+      el.innerHTML = `\n        <div><strong>${u.name}</strong></div>\n        <div class="muted">${u.email} — ${u.role}</div>\n        <div style=\"margin-top:12px\">\n          <button class=\"small\" onclick=\"editProfile()\">تعديل البيانات</button>\n          <button class=\"small\" onclick=\"logout()\">تسجيل خروج</button>\n        </div>\n      `;
+    }
+    function editProfile(){
+      const u = JSON.parse(localStorage.getItem('ruuh_user')||'null');
+      const name = prompt('الاسم', u.name);
+      if(name) { u.name = name; localStorage.setItem('ruuh_user', JSON.stringify(u)); loadProfile(); }
+    }
+    function logout(){ localStorage.removeItem('ruuh_user'); navigate('home'); }
+
+    // --- Treatment Plan (example) ---
+    const samplePlan = {
+      stage: 'المرحلة ٢ — الاستقرار',
+      progress: 40,
+      tasks: [
+        {title:'جلسة علاج أسبوعية', done:false},
+        {title:'تمارين استرخاء يومية', done:true},
+        {title:'ورشة التعبير عن المشاعر', done:false}
+      ]
+    };
+    function loadPlan(){
+      const el = document.getElementById('planContent');
+      el.innerHTML = `<div class=\"muted\">المرحلة الحالية: <strong>${samplePlan.stage}</strong></div>\n        <div style=\"margin-top:8px\">تقدّم: ${samplePlan.progress}%</div>\n        <div style=\"margin-top:12px\">\n          ${samplePlan.tasks.map((t,i)=>`<div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid #f0f6ff\">\n            <div>${t.title}</div>\n            <div><input type=\"checkbox\" ${t.done? 'checked':''} onchange=\"toggleTask(${i})\"/></div>\n          </div>`).join('')}\n        </div>`;
+    }
+    function toggleTask(i){ samplePlan.tasks[i].done = !samplePlan.tasks[i].done; samplePlan.progress = Math.round((samplePlan.tasks.filter(t=>t.done).length / samplePlan.tasks.length)*100); loadPlan(); }
+
+    // --- Booking ---
+    const therapists = [
+      {id:1,name:'د. مروة أحمد', title:'أخصائية علاج سلوكي', slots:['09:00','11:00','14:00']},
+      {id:2,name:'أ. كريم حسنين', title:'معالج نفسي', slots:['10:00','13:00','16:00']},
+    ];
+    function loadTherapists(){
+      const container = document.getElementById('therapistList');
+      container.innerHTML = therapists.map(t=>`<div class=\"card\">\n        <div style=\"display:flex;justify-content:space-between;align-items:center\"><div><strong>${t.name}</strong><div class=\"muted\">${t.title}</div></div><div><button class=\"small\" onclick=\"book(${t.id})\">حجز</button></div></div>\n        <div class=\"muted\">مواعيد متاحة: ${t.slots.join('، ')}</div>\n      </div>`).join('');
+    }
+    function book(id){
+      const t = therapists.find(x=>x.id===id);
+      const slot = prompt('اختر موعد من: ' + t.slots.join('،'));
+      if(slot && t.slots.includes(slot)){
+        alert('تم حجز جلسة مع '+t.name+' في '+slot);
+      } else alert('موعد غير صالح');
+    }
+
+    // --- Daily ---
+    function saveDaily(){
+      const date = document.getElementById('dailyDate').value || new Date().toISOString().slice(0,10);
+      const mood = document.getElementById('mood').value;
+      const notes = document.getElementById('dailyNotes').value;
+      const list = JSON.parse(localStorage.getItem('ruuh_daily')||'[]');
+      list.unshift({date,mood,notes});
+      localStorage.setItem('ruuh_daily', JSON.stringify(list));
+      alert('تم حفظ اليوم');
+      loadDailyList();
+    }
+    function loadDailyList(){
+      const list = JSON.parse(localStorage.getItem('ruuh_daily')||'[]');
+      const container = document.getElementById('dailyList');
+      if(!list.length) return container.innerHTML = '<div class="muted">لا توجد سجلات بعد.</div>';
+      container.innerHTML = list.map(d=>`<div class=\"card\" style=\"margin-top:8px\">\n        <div><strong>${d.date}</strong> — مزاج: ${d.mood}</div>\n        <div class=\"muted\">${d.notes}</div>\n      </div>`).join('');
+    }
+
+    // --- Workshops ---
+    const workshops = [
+      {id:1,title:'ورشة التعبير عن المشاعر', date:'2025-08-20', seats:12},
+      {id:2,title:'جلسة يوغا وتأمل', date:'2025-08-22', seats:20},
+      {id:3,title:'ورشة فنون إبداعية', date:'2025-08-25', seats:8}
+    ];
+    function loadWorkshops(){
+      const c = document.getElementById('workshopCalendar');
+      c.innerHTML = workshops.map(w=>`<div class=\"card\" style=\"margin-top:8px\">\n        <div style=\"display:flex;justify-content:space-between;align-items:center\"><div><strong>${w.title}</strong><div class=\"muted\">${w.date}</div></div><div><button class=\"small\" onclick=\"reserve(${w.id})\">حجز</button></div></div>\n        <div class=\"muted\">الاماكن المتبقية: ${w.seats}</div>\n      </div>`).join('');
+    }
+    function reserve(id){
+      const w = workshops.find(x=>x.id===id);
+      if(w.seats>0){ w.seats--; alert('تم حجز مقعد في '+w.title); loadWorkshops(); } else alert('نفدت المقاعد');
+    }
+
+    // --- Map ---
+    function showPlace(name,desc){ document.getElementById('placeInfo').innerHTML = `<div class="card"><strong>${name}</strong><div class="muted">${desc}</div><div style="margin-top:8px"><button class="small" onclick="alert(\'تم حجز المكان (تجريبي)\')">حجز</button></div></div>` }
+
+    // --- SOS ---
+    function openSOS(){ navigate('sosPage'); }
+    function sendSOS(){
+      // demo: get location if available
+      if(navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(pos=>{
+          const coords = pos.coords.latitude.toFixed(5)+', '+pos.coords.longitude.toFixed(5);
+          document.getElementById('sosResult').innerHTML = '<div class="muted">تم إرسال طلب المساعدة. الموقع التقريبي: '+coords+'</div>';
+        }, ()=>{
+          document.getElementById('sosResult').innerHTML = '<div class="muted">تم إرسال طلب المساعدة - الموقع غير متاح (تجريبي).</div>';
+        })
+      } else document.getElementById('sosResult').innerHTML = '<div class="muted">الجهاز لا يدعم تحديد الموقع.</div>';
+    }
+
+    // init small
+    if(!localStorage.getItem('ruuh_user')){
+      // keep home
+    } else {
+      // auto show profile on load
+    }
+  </script>
+</body>
+</html>
